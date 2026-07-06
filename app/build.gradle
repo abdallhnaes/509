@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.kafrdrian.derby"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.kafrdrian.derby"
+        minSdk 23
+        targetSdk 35
+        versionCode 26
+        versionName "26.0"
+    }
+
+    signingConfigs {
+        derbyUpdate {
+            storeFile file("derby-update-key.jks")
+            storePassword "DerbyKafrdrian2026"
+            keyAlias "derby"
+            keyPassword "DerbyKafrdrian2026"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.derbyUpdate
+        }
+
+        release {
+            signingConfig signingConfigs.derbyUpdate
+            minifyEnabled false
+        }
+    }
+}
+
+android.applicationVariants.all { variant ->
+    variant.outputs.all {
+        outputFileName = "ديربي كفردريان.apk"
+    }
+}

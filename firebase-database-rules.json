@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "derby_kafrdrian": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
